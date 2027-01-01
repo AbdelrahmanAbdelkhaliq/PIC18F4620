@@ -1,0 +1,1816 @@
+
+
+Microchip MPLAB XC8 Assembler V3.10 build 20250813170317 
+                                                                                               Fri Jan  1 16:57:03 2027
+
+Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1 
+     1                           	processor	18F4620
+     2                           	fnconf	rparam,??,?,0
+     3                           	pagewidth 120
+     4                           	opt	flic
+     5                           	psect	idataCOMRAM,global,class=CODE,space=0,delta=1,noexec
+     6                           	psect	nvCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+     7                           	psect	cinit,global,reloc=2,class=CODE,space=0,delta=1
+     8                           	psect	dataCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+     9                           	psect	cstackCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+    10                           	psect	text0,global,reloc=2,class=CODE,space=0,delta=1
+    11                           	psect	text1,global,reloc=2,class=CODE,space=0,delta=1
+    12                           	psect	text2,global,reloc=2,class=CODE,space=0,delta=1
+    13                           	psect	text3,global,reloc=2,class=CODE,space=0,delta=1
+    14                           	psect	text4,global,reloc=2,class=CODE,space=0,delta=1
+    15                           	psect	smallconst,global,reloc=2,class=SMALLCONST,space=0,delta=1,noexec
+    16                           	psect	intsave_regs,global,class=BIGRAM,space=1,delta=1,noexec
+    17                           	psect	rparam,global,class=COMRAM,space=1,delta=1,noexec
+    18                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=1,noexec
+    19   000000                     
+    20                           ; Generated 17/01/2025 GMT
+    21                           ; 
+    22                           ; Copyright © 2025, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    23                           ; All rights reserved.
+    24                           ; 
+    25                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    26                           ; 
+    27                           ; Redistribution and use in source and binary forms, with or without modification, are
+    28                           ; permitted provided that the following conditions are met:
+    29                           ; 
+    30                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    31                           ;        conditions and the following disclaimer.
+    32                           ; 
+    33                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    34                           ;        of conditions and the following disclaimer in the documentation and/or other
+    35                           ;        materials provided with the distribution. Publication is not required when
+    36                           ;        this file is used in an embedded application.
+    37                           ; 
+    38                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    39                           ;        software without specific prior written permission.
+    40                           ; 
+    41                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    42                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    43                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    44                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    45                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    46                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    47                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    48                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    49                           ; 
+    50                           ; 
+    51                           ; Code-generator required, PIC18F4620 Definitions
+    52                           ; 
+    53                           ; SFR Addresses
+    54   000FE0                     bsr             equ	4064
+    55   000FE9                     fsr0            equ	4073
+    56   000FEA                     fsr0h           equ	4074
+    57   000FE9                     fsr0l           equ	4073
+    58   000FE1                     fsr1            equ	4065
+    59   000FE2                     fsr1h           equ	4066
+    60   000FE1                     fsr1l           equ	4065
+    61   000FD9                     fsr2            equ	4057
+    62   000FDA                     fsr2h           equ	4058
+    63   000FD9                     fsr2l           equ	4057
+    64   000FEF                     indf0           equ	4079
+    65   000FE7                     indf1           equ	4071
+    66   000FDF                     indf2           equ	4063
+    67   000FF2                     intcon          equ	4082
+    68   000000                     nvmcon          equ	0
+    69   000FF9                     pcl             equ	4089
+    70   000FFA                     pclath          equ	4090
+    71   000FFB                     pclatu          equ	4091
+    72   000FEB                     plusw0          equ	4075
+    73   000FE3                     plusw1          equ	4067
+    74   000FDB                     plusw2          equ	4059
+    75   000FED                     postdec0        equ	4077
+    76   000FE5                     postdec1        equ	4069
+    77   000FDD                     postdec2        equ	4061
+    78   000FEE                     postinc0        equ	4078
+    79   000FE6                     postinc1        equ	4070
+    80   000FDE                     postinc2        equ	4062
+    81   000FEC                     preinc0         equ	4076
+    82   000FE4                     preinc1         equ	4068
+    83   000FDC                     preinc2         equ	4060
+    84   000FF3                     prod            equ	4083
+    85   000FF4                     prodh           equ	4084
+    86   000FF3                     prodl           equ	4083
+    87   000FD8                     status          equ	4056
+    88   000FF5                     tablat          equ	4085
+    89   000FF6                     tblptr          equ	4086
+    90   000FF7                     tblptrh         equ	4087
+    91   000FF6                     tblptrl         equ	4086
+    92   000FF8                     tblptru         equ	4088
+    93   000FFD                     tosl            equ	4093
+    94   000FE8                     wreg            equ	4072
+    95   000F80                     PORTA           equ	3968	;# 
+    96   000F81                     PORTB           equ	3969	;# 
+    97   000F82                     PORTC           equ	3970	;# 
+    98   000F83                     PORTD           equ	3971	;# 
+    99   000F84                     PORTE           equ	3972	;# 
+   100   000F89                     LATA            equ	3977	;# 
+   101   000F8A                     LATB            equ	3978	;# 
+   102   000F8B                     LATC            equ	3979	;# 
+   103   000F8C                     LATD            equ	3980	;# 
+   104   000F8D                     LATE            equ	3981	;# 
+   105   000F92                     TRISA           equ	3986	;# 
+   106   000F92                     DDRA            equ	3986	;# 
+   107   000F93                     TRISB           equ	3987	;# 
+   108   000F93                     DDRB            equ	3987	;# 
+   109   000F94                     TRISC           equ	3988	;# 
+   110   000F94                     DDRC            equ	3988	;# 
+   111   000F95                     TRISD           equ	3989	;# 
+   112   000F95                     DDRD            equ	3989	;# 
+   113   000F96                     TRISE           equ	3990	;# 
+   114   000F96                     DDRE            equ	3990	;# 
+   115   000F9B                     OSCTUNE         equ	3995	;# 
+   116   000F9D                     PIE1            equ	3997	;# 
+   117   000F9E                     PIR1            equ	3998	;# 
+   118   000F9F                     IPR1            equ	3999	;# 
+   119   000FA0                     PIE2            equ	4000	;# 
+   120   000FA1                     PIR2            equ	4001	;# 
+   121   000FA2                     IPR2            equ	4002	;# 
+   122   000FA6                     EECON1          equ	4006	;# 
+   123   000FA7                     EECON2          equ	4007	;# 
+   124   000FA8                     EEDATA          equ	4008	;# 
+   125   000FA9                     EEADR           equ	4009	;# 
+   126   000FAA                     EEADRH          equ	4010	;# 
+   127   000FAB                     RCSTA           equ	4011	;# 
+   128   000FAB                     RCSTA1          equ	4011	;# 
+   129   000FAC                     TXSTA           equ	4012	;# 
+   130   000FAC                     TXSTA1          equ	4012	;# 
+   131   000FAD                     TXREG           equ	4013	;# 
+   132   000FAD                     TXREG1          equ	4013	;# 
+   133   000FAE                     RCREG           equ	4014	;# 
+   134   000FAE                     RCREG1          equ	4014	;# 
+   135   000FAF                     SPBRG           equ	4015	;# 
+   136   000FAF                     SPBRG1          equ	4015	;# 
+   137   000FB0                     SPBRGH          equ	4016	;# 
+   138   000FB1                     T3CON           equ	4017	;# 
+   139   000FB2                     TMR3            equ	4018	;# 
+   140   000FB2                     TMR3L           equ	4018	;# 
+   141   000FB3                     TMR3H           equ	4019	;# 
+   142   000FB4                     CMCON           equ	4020	;# 
+   143   000FB5                     CVRCON          equ	4021	;# 
+   144   000FB6                     ECCP1AS         equ	4022	;# 
+   145   000FB7                     PWM1CON         equ	4023	;# 
+   146   000FB8                     BAUDCON         equ	4024	;# 
+   147   000FB8                     BAUDCTL         equ	4024	;# 
+   148   000FBA                     CCP2CON         equ	4026	;# 
+   149   000FBB                     CCPR2           equ	4027	;# 
+   150   000FBB                     CCPR2L          equ	4027	;# 
+   151   000FBC                     CCPR2H          equ	4028	;# 
+   152   000FBD                     CCP1CON         equ	4029	;# 
+   153   000FBE                     CCPR1           equ	4030	;# 
+   154   000FBE                     CCPR1L          equ	4030	;# 
+   155   000FBF                     CCPR1H          equ	4031	;# 
+   156   000FC0                     ADCON2          equ	4032	;# 
+   157   000FC1                     ADCON1          equ	4033	;# 
+   158   000FC2                     ADCON0          equ	4034	;# 
+   159   000FC3                     ADRES           equ	4035	;# 
+   160   000FC3                     ADRESL          equ	4035	;# 
+   161   000FC4                     ADRESH          equ	4036	;# 
+   162   000FC5                     SSPCON2         equ	4037	;# 
+   163   000FC6                     SSPCON1         equ	4038	;# 
+   164   000FC7                     SSPSTAT         equ	4039	;# 
+   165   000FC8                     SSPADD          equ	4040	;# 
+   166   000FC9                     SSPBUF          equ	4041	;# 
+   167   000FCA                     T2CON           equ	4042	;# 
+   168   000FCB                     PR2             equ	4043	;# 
+   169   000FCB                     MEMCON          equ	4043	;# 
+   170   000FCC                     TMR2            equ	4044	;# 
+   171   000FCD                     T1CON           equ	4045	;# 
+   172   000FCE                     TMR1            equ	4046	;# 
+   173   000FCE                     TMR1L           equ	4046	;# 
+   174   000FCF                     TMR1H           equ	4047	;# 
+   175   000FD0                     RCON            equ	4048	;# 
+   176   000FD1                     WDTCON          equ	4049	;# 
+   177   000FD2                     HLVDCON         equ	4050	;# 
+   178   000FD2                     LVDCON          equ	4050	;# 
+   179   000FD3                     OSCCON          equ	4051	;# 
+   180   000FD5                     T0CON           equ	4053	;# 
+   181   000FD6                     TMR0            equ	4054	;# 
+   182   000FD6                     TMR0L           equ	4054	;# 
+   183   000FD7                     TMR0H           equ	4055	;# 
+   184   000FD8                     STATUS          equ	4056	;# 
+   185   000FD9                     FSR2            equ	4057	;# 
+   186   000FD9                     FSR2L           equ	4057	;# 
+   187   000FDA                     FSR2H           equ	4058	;# 
+   188   000FDB                     PLUSW2          equ	4059	;# 
+   189   000FDC                     PREINC2         equ	4060	;# 
+   190   000FDD                     POSTDEC2        equ	4061	;# 
+   191   000FDE                     POSTINC2        equ	4062	;# 
+   192   000FDF                     INDF2           equ	4063	;# 
+   193   000FE0                     BSR             equ	4064	;# 
+   194   000FE1                     FSR1            equ	4065	;# 
+   195   000FE1                     FSR1L           equ	4065	;# 
+   196   000FE2                     FSR1H           equ	4066	;# 
+   197   000FE3                     PLUSW1          equ	4067	;# 
+   198   000FE4                     PREINC1         equ	4068	;# 
+   199   000FE5                     POSTDEC1        equ	4069	;# 
+   200   000FE6                     POSTINC1        equ	4070	;# 
+   201   000FE7                     INDF1           equ	4071	;# 
+   202   000FE8                     WREG            equ	4072	;# 
+   203   000FE9                     FSR0            equ	4073	;# 
+   204   000FE9                     FSR0L           equ	4073	;# 
+   205   000FEA                     FSR0H           equ	4074	;# 
+   206   000FEB                     PLUSW0          equ	4075	;# 
+   207   000FEC                     PREINC0         equ	4076	;# 
+   208   000FED                     POSTDEC0        equ	4077	;# 
+   209   000FEE                     POSTINC0        equ	4078	;# 
+   210   000FEF                     INDF0           equ	4079	;# 
+   211   000FF0                     INTCON3         equ	4080	;# 
+   212   000FF1                     INTCON2         equ	4081	;# 
+   213   000FF2                     INTCON          equ	4082	;# 
+   214   000FF3                     PROD            equ	4083	;# 
+   215   000FF3                     PRODL           equ	4083	;# 
+   216   000FF4                     PRODH           equ	4084	;# 
+   217   000FF5                     TABLAT          equ	4085	;# 
+   218   000FF6                     TBLPTR          equ	4086	;# 
+   219   000FF6                     TBLPTRL         equ	4086	;# 
+   220   000FF7                     TBLPTRH         equ	4087	;# 
+   221   000FF8                     TBLPTRU         equ	4088	;# 
+   222   000FF9                     PCLAT           equ	4089	;# 
+   223   000FF9                     PC              equ	4089	;# 
+   224   000FF9                     PCL             equ	4089	;# 
+   225   000FFA                     PCLATH          equ	4090	;# 
+   226   000FFB                     PCLATU          equ	4091	;# 
+   227   000FFC                     STKPTR          equ	4092	;# 
+   228   000FFD                     TOS             equ	4093	;# 
+   229   000FFD                     TOSL            equ	4093	;# 
+   230   000FFE                     TOSH            equ	4094	;# 
+   231   000FFF                     TOSU            equ	4095	;# 
+   232   000F80                     PORTA           equ	3968	;# 
+   233   000F81                     PORTB           equ	3969	;# 
+   234   000F82                     PORTC           equ	3970	;# 
+   235   000F83                     PORTD           equ	3971	;# 
+   236   000F84                     PORTE           equ	3972	;# 
+   237   000F89                     LATA            equ	3977	;# 
+   238   000F8A                     LATB            equ	3978	;# 
+   239   000F8B                     LATC            equ	3979	;# 
+   240   000F8C                     LATD            equ	3980	;# 
+   241   000F8D                     LATE            equ	3981	;# 
+   242   000F92                     TRISA           equ	3986	;# 
+   243   000F92                     DDRA            equ	3986	;# 
+   244   000F93                     TRISB           equ	3987	;# 
+   245   000F93                     DDRB            equ	3987	;# 
+   246   000F94                     TRISC           equ	3988	;# 
+   247   000F94                     DDRC            equ	3988	;# 
+   248   000F95                     TRISD           equ	3989	;# 
+   249   000F95                     DDRD            equ	3989	;# 
+   250   000F96                     TRISE           equ	3990	;# 
+   251   000F96                     DDRE            equ	3990	;# 
+   252   000F9B                     OSCTUNE         equ	3995	;# 
+   253   000F9D                     PIE1            equ	3997	;# 
+   254   000F9E                     PIR1            equ	3998	;# 
+   255   000F9F                     IPR1            equ	3999	;# 
+   256   000FA0                     PIE2            equ	4000	;# 
+   257   000FA1                     PIR2            equ	4001	;# 
+   258   000FA2                     IPR2            equ	4002	;# 
+   259   000FA6                     EECON1          equ	4006	;# 
+   260   000FA7                     EECON2          equ	4007	;# 
+   261   000FA8                     EEDATA          equ	4008	;# 
+   262   000FA9                     EEADR           equ	4009	;# 
+   263   000FAA                     EEADRH          equ	4010	;# 
+   264   000FAB                     RCSTA           equ	4011	;# 
+   265   000FAB                     RCSTA1          equ	4011	;# 
+   266   000FAC                     TXSTA           equ	4012	;# 
+   267   000FAC                     TXSTA1          equ	4012	;# 
+   268   000FAD                     TXREG           equ	4013	;# 
+   269   000FAD                     TXREG1          equ	4013	;# 
+   270   000FAE                     RCREG           equ	4014	;# 
+   271   000FAE                     RCREG1          equ	4014	;# 
+   272   000FAF                     SPBRG           equ	4015	;# 
+   273   000FAF                     SPBRG1          equ	4015	;# 
+   274   000FB0                     SPBRGH          equ	4016	;# 
+   275   000FB1                     T3CON           equ	4017	;# 
+   276   000FB2                     TMR3            equ	4018	;# 
+   277   000FB2                     TMR3L           equ	4018	;# 
+   278   000FB3                     TMR3H           equ	4019	;# 
+   279   000FB4                     CMCON           equ	4020	;# 
+   280   000FB5                     CVRCON          equ	4021	;# 
+   281   000FB6                     ECCP1AS         equ	4022	;# 
+   282   000FB7                     PWM1CON         equ	4023	;# 
+   283   000FB8                     BAUDCON         equ	4024	;# 
+   284   000FB8                     BAUDCTL         equ	4024	;# 
+   285   000FBA                     CCP2CON         equ	4026	;# 
+   286   000FBB                     CCPR2           equ	4027	;# 
+   287   000FBB                     CCPR2L          equ	4027	;# 
+   288   000FBC                     CCPR2H          equ	4028	;# 
+   289   000FBD                     CCP1CON         equ	4029	;# 
+   290   000FBE                     CCPR1           equ	4030	;# 
+   291   000FBE                     CCPR1L          equ	4030	;# 
+   292   000FBF                     CCPR1H          equ	4031	;# 
+   293   000FC0                     ADCON2          equ	4032	;# 
+   294   000FC1                     ADCON1          equ	4033	;# 
+   295   000FC2                     ADCON0          equ	4034	;# 
+   296   000FC3                     ADRES           equ	4035	;# 
+   297   000FC3                     ADRESL          equ	4035	;# 
+   298   000FC4                     ADRESH          equ	4036	;# 
+   299   000FC5                     SSPCON2         equ	4037	;# 
+   300   000FC6                     SSPCON1         equ	4038	;# 
+   301   000FC7                     SSPSTAT         equ	4039	;# 
+   302   000FC8                     SSPADD          equ	4040	;# 
+   303   000FC9                     SSPBUF          equ	4041	;# 
+   304   000FCA                     T2CON           equ	4042	;# 
+   305   000FCB                     PR2             equ	4043	;# 
+   306   000FCB                     MEMCON          equ	4043	;# 
+   307   000FCC                     TMR2            equ	4044	;# 
+   308   000FCD                     T1CON           equ	4045	;# 
+   309   000FCE                     TMR1            equ	4046	;# 
+   310   000FCE                     TMR1L           equ	4046	;# 
+   311   000FCF                     TMR1H           equ	4047	;# 
+   312   000FD0                     RCON            equ	4048	;# 
+   313   000FD1                     WDTCON          equ	4049	;# 
+   314   000FD2                     HLVDCON         equ	4050	;# 
+   315   000FD2                     LVDCON          equ	4050	;# 
+   316   000FD3                     OSCCON          equ	4051	;# 
+   317   000FD5                     T0CON           equ	4053	;# 
+   318   000FD6                     TMR0            equ	4054	;# 
+   319   000FD6                     TMR0L           equ	4054	;# 
+   320   000FD7                     TMR0H           equ	4055	;# 
+   321   000FD8                     STATUS          equ	4056	;# 
+   322   000FD9                     FSR2            equ	4057	;# 
+   323   000FD9                     FSR2L           equ	4057	;# 
+   324   000FDA                     FSR2H           equ	4058	;# 
+   325   000FDB                     PLUSW2          equ	4059	;# 
+   326   000FDC                     PREINC2         equ	4060	;# 
+   327   000FDD                     POSTDEC2        equ	4061	;# 
+   328   000FDE                     POSTINC2        equ	4062	;# 
+   329   000FDF                     INDF2           equ	4063	;# 
+   330   000FE0                     BSR             equ	4064	;# 
+   331   000FE1                     FSR1            equ	4065	;# 
+   332   000FE1                     FSR1L           equ	4065	;# 
+   333   000FE2                     FSR1H           equ	4066	;# 
+   334   000FE3                     PLUSW1          equ	4067	;# 
+   335   000FE4                     PREINC1         equ	4068	;# 
+   336   000FE5                     POSTDEC1        equ	4069	;# 
+   337   000FE6                     POSTINC1        equ	4070	;# 
+   338   000FE7                     INDF1           equ	4071	;# 
+   339   000FE8                     WREG            equ	4072	;# 
+   340   000FE9                     FSR0            equ	4073	;# 
+   341   000FE9                     FSR0L           equ	4073	;# 
+   342   000FEA                     FSR0H           equ	4074	;# 
+   343   000FEB                     PLUSW0          equ	4075	;# 
+   344   000FEC                     PREINC0         equ	4076	;# 
+   345   000FED                     POSTDEC0        equ	4077	;# 
+   346   000FEE                     POSTINC0        equ	4078	;# 
+   347   000FEF                     INDF0           equ	4079	;# 
+   348   000FF0                     INTCON3         equ	4080	;# 
+   349   000FF1                     INTCON2         equ	4081	;# 
+   350   000FF2                     INTCON          equ	4082	;# 
+   351   000FF3                     PROD            equ	4083	;# 
+   352   000FF3                     PRODL           equ	4083	;# 
+   353   000FF4                     PRODH           equ	4084	;# 
+   354   000FF5                     TABLAT          equ	4085	;# 
+   355   000FF6                     TBLPTR          equ	4086	;# 
+   356   000FF6                     TBLPTRL         equ	4086	;# 
+   357   000FF7                     TBLPTRH         equ	4087	;# 
+   358   000FF8                     TBLPTRU         equ	4088	;# 
+   359   000FF9                     PCLAT           equ	4089	;# 
+   360   000FF9                     PC              equ	4089	;# 
+   361   000FF9                     PCL             equ	4089	;# 
+   362   000FFA                     PCLATH          equ	4090	;# 
+   363   000FFB                     PCLATU          equ	4091	;# 
+   364   000FFC                     STKPTR          equ	4092	;# 
+   365   000FFD                     TOS             equ	4093	;# 
+   366   000FFD                     TOSL            equ	4093	;# 
+   367   000FFE                     TOSH            equ	4094	;# 
+   368   000FFF                     TOSU            equ	4095	;# 
+   369   000F80                     PORTA           equ	3968	;# 
+   370   000F81                     PORTB           equ	3969	;# 
+   371   000F82                     PORTC           equ	3970	;# 
+   372   000F83                     PORTD           equ	3971	;# 
+   373   000F84                     PORTE           equ	3972	;# 
+   374   000F89                     LATA            equ	3977	;# 
+   375   000F8A                     LATB            equ	3978	;# 
+   376   000F8B                     LATC            equ	3979	;# 
+   377   000F8C                     LATD            equ	3980	;# 
+   378   000F8D                     LATE            equ	3981	;# 
+   379   000F92                     TRISA           equ	3986	;# 
+   380   000F92                     DDRA            equ	3986	;# 
+   381   000F93                     TRISB           equ	3987	;# 
+   382   000F93                     DDRB            equ	3987	;# 
+   383   000F94                     TRISC           equ	3988	;# 
+   384   000F94                     DDRC            equ	3988	;# 
+   385   000F95                     TRISD           equ	3989	;# 
+   386   000F95                     DDRD            equ	3989	;# 
+   387   000F96                     TRISE           equ	3990	;# 
+   388   000F96                     DDRE            equ	3990	;# 
+   389   000F9B                     OSCTUNE         equ	3995	;# 
+   390   000F9D                     PIE1            equ	3997	;# 
+   391   000F9E                     PIR1            equ	3998	;# 
+   392   000F9F                     IPR1            equ	3999	;# 
+   393   000FA0                     PIE2            equ	4000	;# 
+   394   000FA1                     PIR2            equ	4001	;# 
+   395   000FA2                     IPR2            equ	4002	;# 
+   396   000FA6                     EECON1          equ	4006	;# 
+   397   000FA7                     EECON2          equ	4007	;# 
+   398   000FA8                     EEDATA          equ	4008	;# 
+   399   000FA9                     EEADR           equ	4009	;# 
+   400   000FAA                     EEADRH          equ	4010	;# 
+   401   000FAB                     RCSTA           equ	4011	;# 
+   402   000FAB                     RCSTA1          equ	4011	;# 
+   403   000FAC                     TXSTA           equ	4012	;# 
+   404   000FAC                     TXSTA1          equ	4012	;# 
+   405   000FAD                     TXREG           equ	4013	;# 
+   406   000FAD                     TXREG1          equ	4013	;# 
+   407   000FAE                     RCREG           equ	4014	;# 
+   408   000FAE                     RCREG1          equ	4014	;# 
+   409   000FAF                     SPBRG           equ	4015	;# 
+   410   000FAF                     SPBRG1          equ	4015	;# 
+   411   000FB0                     SPBRGH          equ	4016	;# 
+   412   000FB1                     T3CON           equ	4017	;# 
+   413   000FB2                     TMR3            equ	4018	;# 
+   414   000FB2                     TMR3L           equ	4018	;# 
+   415   000FB3                     TMR3H           equ	4019	;# 
+   416   000FB4                     CMCON           equ	4020	;# 
+   417   000FB5                     CVRCON          equ	4021	;# 
+   418   000FB6                     ECCP1AS         equ	4022	;# 
+   419   000FB7                     PWM1CON         equ	4023	;# 
+   420   000FB8                     BAUDCON         equ	4024	;# 
+   421   000FB8                     BAUDCTL         equ	4024	;# 
+   422   000FBA                     CCP2CON         equ	4026	;# 
+   423   000FBB                     CCPR2           equ	4027	;# 
+   424   000FBB                     CCPR2L          equ	4027	;# 
+   425   000FBC                     CCPR2H          equ	4028	;# 
+   426   000FBD                     CCP1CON         equ	4029	;# 
+   427   000FBE                     CCPR1           equ	4030	;# 
+   428   000FBE                     CCPR1L          equ	4030	;# 
+   429   000FBF                     CCPR1H          equ	4031	;# 
+   430   000FC0                     ADCON2          equ	4032	;# 
+   431   000FC1                     ADCON1          equ	4033	;# 
+   432   000FC2                     ADCON0          equ	4034	;# 
+   433   000FC3                     ADRES           equ	4035	;# 
+   434   000FC3                     ADRESL          equ	4035	;# 
+   435   000FC4                     ADRESH          equ	4036	;# 
+   436   000FC5                     SSPCON2         equ	4037	;# 
+   437   000FC6                     SSPCON1         equ	4038	;# 
+   438   000FC7                     SSPSTAT         equ	4039	;# 
+   439   000FC8                     SSPADD          equ	4040	;# 
+   440   000FC9                     SSPBUF          equ	4041	;# 
+   441   000FCA                     T2CON           equ	4042	;# 
+   442   000FCB                     PR2             equ	4043	;# 
+   443   000FCB                     MEMCON          equ	4043	;# 
+   444   000FCC                     TMR2            equ	4044	;# 
+   445   000FCD                     T1CON           equ	4045	;# 
+   446   000FCE                     TMR1            equ	4046	;# 
+   447   000FCE                     TMR1L           equ	4046	;# 
+   448   000FCF                     TMR1H           equ	4047	;# 
+   449   000FD0                     RCON            equ	4048	;# 
+   450   000FD1                     WDTCON          equ	4049	;# 
+   451   000FD2                     HLVDCON         equ	4050	;# 
+   452   000FD2                     LVDCON          equ	4050	;# 
+   453   000FD3                     OSCCON          equ	4051	;# 
+   454   000FD5                     T0CON           equ	4053	;# 
+   455   000FD6                     TMR0            equ	4054	;# 
+   456   000FD6                     TMR0L           equ	4054	;# 
+   457   000FD7                     TMR0H           equ	4055	;# 
+   458   000FD8                     STATUS          equ	4056	;# 
+   459   000FD9                     FSR2            equ	4057	;# 
+   460   000FD9                     FSR2L           equ	4057	;# 
+   461   000FDA                     FSR2H           equ	4058	;# 
+   462   000FDB                     PLUSW2          equ	4059	;# 
+   463   000FDC                     PREINC2         equ	4060	;# 
+   464   000FDD                     POSTDEC2        equ	4061	;# 
+   465   000FDE                     POSTINC2        equ	4062	;# 
+   466   000FDF                     INDF2           equ	4063	;# 
+   467   000FE0                     BSR             equ	4064	;# 
+   468   000FE1                     FSR1            equ	4065	;# 
+   469   000FE1                     FSR1L           equ	4065	;# 
+   470   000FE2                     FSR1H           equ	4066	;# 
+   471   000FE3                     PLUSW1          equ	4067	;# 
+   472   000FE4                     PREINC1         equ	4068	;# 
+   473   000FE5                     POSTDEC1        equ	4069	;# 
+   474   000FE6                     POSTINC1        equ	4070	;# 
+   475   000FE7                     INDF1           equ	4071	;# 
+   476   000FE8                     WREG            equ	4072	;# 
+   477   000FE9                     FSR0            equ	4073	;# 
+   478   000FE9                     FSR0L           equ	4073	;# 
+   479   000FEA                     FSR0H           equ	4074	;# 
+   480   000FEB                     PLUSW0          equ	4075	;# 
+   481   000FEC                     PREINC0         equ	4076	;# 
+   482   000FED                     POSTDEC0        equ	4077	;# 
+   483   000FEE                     POSTINC0        equ	4078	;# 
+   484   000FEF                     INDF0           equ	4079	;# 
+   485   000FF0                     INTCON3         equ	4080	;# 
+   486   000FF1                     INTCON2         equ	4081	;# 
+   487   000FF2                     INTCON          equ	4082	;# 
+   488   000FF3                     PROD            equ	4083	;# 
+   489   000FF3                     PRODL           equ	4083	;# 
+   490   000FF4                     PRODH           equ	4084	;# 
+   491   000FF5                     TABLAT          equ	4085	;# 
+   492   000FF6                     TBLPTR          equ	4086	;# 
+   493   000FF6                     TBLPTRL         equ	4086	;# 
+   494   000FF7                     TBLPTRH         equ	4087	;# 
+   495   000FF8                     TBLPTRU         equ	4088	;# 
+   496   000FF9                     PCLAT           equ	4089	;# 
+   497   000FF9                     PC              equ	4089	;# 
+   498   000FF9                     PCL             equ	4089	;# 
+   499   000FFA                     PCLATH          equ	4090	;# 
+   500   000FFB                     PCLATU          equ	4091	;# 
+   501   000FFC                     STKPTR          equ	4092	;# 
+   502   000FFD                     TOS             equ	4093	;# 
+   503   000FFD                     TOSL            equ	4093	;# 
+   504   000FFE                     TOSH            equ	4094	;# 
+   505   000FFF                     TOSU            equ	4095	;# 
+   506   000F80                     PORTA           equ	3968	;# 
+   507   000F81                     PORTB           equ	3969	;# 
+   508   000F82                     PORTC           equ	3970	;# 
+   509   000F83                     PORTD           equ	3971	;# 
+   510   000F84                     PORTE           equ	3972	;# 
+   511   000F89                     LATA            equ	3977	;# 
+   512   000F8A                     LATB            equ	3978	;# 
+   513   000F8B                     LATC            equ	3979	;# 
+   514   000F8C                     LATD            equ	3980	;# 
+   515   000F8D                     LATE            equ	3981	;# 
+   516   000F92                     TRISA           equ	3986	;# 
+   517   000F92                     DDRA            equ	3986	;# 
+   518   000F93                     TRISB           equ	3987	;# 
+   519   000F93                     DDRB            equ	3987	;# 
+   520   000F94                     TRISC           equ	3988	;# 
+   521   000F94                     DDRC            equ	3988	;# 
+   522   000F95                     TRISD           equ	3989	;# 
+   523   000F95                     DDRD            equ	3989	;# 
+   524   000F96                     TRISE           equ	3990	;# 
+   525   000F96                     DDRE            equ	3990	;# 
+   526   000F9B                     OSCTUNE         equ	3995	;# 
+   527   000F9D                     PIE1            equ	3997	;# 
+   528   000F9E                     PIR1            equ	3998	;# 
+   529   000F9F                     IPR1            equ	3999	;# 
+   530   000FA0                     PIE2            equ	4000	;# 
+   531   000FA1                     PIR2            equ	4001	;# 
+   532   000FA2                     IPR2            equ	4002	;# 
+   533   000FA6                     EECON1          equ	4006	;# 
+   534   000FA7                     EECON2          equ	4007	;# 
+   535   000FA8                     EEDATA          equ	4008	;# 
+   536   000FA9                     EEADR           equ	4009	;# 
+   537   000FAA                     EEADRH          equ	4010	;# 
+   538   000FAB                     RCSTA           equ	4011	;# 
+   539   000FAB                     RCSTA1          equ	4011	;# 
+   540   000FAC                     TXSTA           equ	4012	;# 
+   541   000FAC                     TXSTA1          equ	4012	;# 
+   542   000FAD                     TXREG           equ	4013	;# 
+   543   000FAD                     TXREG1          equ	4013	;# 
+   544   000FAE                     RCREG           equ	4014	;# 
+   545   000FAE                     RCREG1          equ	4014	;# 
+   546   000FAF                     SPBRG           equ	4015	;# 
+   547   000FAF                     SPBRG1          equ	4015	;# 
+   548   000FB0                     SPBRGH          equ	4016	;# 
+   549   000FB1                     T3CON           equ	4017	;# 
+   550   000FB2                     TMR3            equ	4018	;# 
+   551   000FB2                     TMR3L           equ	4018	;# 
+   552   000FB3                     TMR3H           equ	4019	;# 
+   553   000FB4                     CMCON           equ	4020	;# 
+   554   000FB5                     CVRCON          equ	4021	;# 
+   555   000FB6                     ECCP1AS         equ	4022	;# 
+   556   000FB7                     PWM1CON         equ	4023	;# 
+   557   000FB8                     BAUDCON         equ	4024	;# 
+   558   000FB8                     BAUDCTL         equ	4024	;# 
+   559   000FBA                     CCP2CON         equ	4026	;# 
+   560   000FBB                     CCPR2           equ	4027	;# 
+   561   000FBB                     CCPR2L          equ	4027	;# 
+   562   000FBC                     CCPR2H          equ	4028	;# 
+   563   000FBD                     CCP1CON         equ	4029	;# 
+   564   000FBE                     CCPR1           equ	4030	;# 
+   565   000FBE                     CCPR1L          equ	4030	;# 
+   566   000FBF                     CCPR1H          equ	4031	;# 
+   567   000FC0                     ADCON2          equ	4032	;# 
+   568   000FC1                     ADCON1          equ	4033	;# 
+   569   000FC2                     ADCON0          equ	4034	;# 
+   570   000FC3                     ADRES           equ	4035	;# 
+   571   000FC3                     ADRESL          equ	4035	;# 
+   572   000FC4                     ADRESH          equ	4036	;# 
+   573   000FC5                     SSPCON2         equ	4037	;# 
+   574   000FC6                     SSPCON1         equ	4038	;# 
+   575   000FC7                     SSPSTAT         equ	4039	;# 
+   576   000FC8                     SSPADD          equ	4040	;# 
+   577   000FC9                     SSPBUF          equ	4041	;# 
+   578   000FCA                     T2CON           equ	4042	;# 
+   579   000FCB                     PR2             equ	4043	;# 
+   580   000FCB                     MEMCON          equ	4043	;# 
+   581   000FCC                     TMR2            equ	4044	;# 
+   582   000FCD                     T1CON           equ	4045	;# 
+   583   000FCE                     TMR1            equ	4046	;# 
+   584   000FCE                     TMR1L           equ	4046	;# 
+   585   000FCF                     TMR1H           equ	4047	;# 
+   586   000FD0                     RCON            equ	4048	;# 
+   587   000FD1                     WDTCON          equ	4049	;# 
+   588   000FD2                     HLVDCON         equ	4050	;# 
+   589   000FD2                     LVDCON          equ	4050	;# 
+   590   000FD3                     OSCCON          equ	4051	;# 
+   591   000FD5                     T0CON           equ	4053	;# 
+   592   000FD6                     TMR0            equ	4054	;# 
+   593   000FD6                     TMR0L           equ	4054	;# 
+   594   000FD7                     TMR0H           equ	4055	;# 
+   595   000FD8                     STATUS          equ	4056	;# 
+   596   000FD9                     FSR2            equ	4057	;# 
+   597   000FD9                     FSR2L           equ	4057	;# 
+   598   000FDA                     FSR2H           equ	4058	;# 
+   599   000FDB                     PLUSW2          equ	4059	;# 
+   600   000FDC                     PREINC2         equ	4060	;# 
+   601   000FDD                     POSTDEC2        equ	4061	;# 
+   602   000FDE                     POSTINC2        equ	4062	;# 
+   603   000FDF                     INDF2           equ	4063	;# 
+   604   000FE0                     BSR             equ	4064	;# 
+   605   000FE1                     FSR1            equ	4065	;# 
+   606   000FE1                     FSR1L           equ	4065	;# 
+   607   000FE2                     FSR1H           equ	4066	;# 
+   608   000FE3                     PLUSW1          equ	4067	;# 
+   609   000FE4                     PREINC1         equ	4068	;# 
+   610   000FE5                     POSTDEC1        equ	4069	;# 
+   611   000FE6                     POSTINC1        equ	4070	;# 
+   612   000FE7                     INDF1           equ	4071	;# 
+   613   000FE8                     WREG            equ	4072	;# 
+   614   000FE9                     FSR0            equ	4073	;# 
+   615   000FE9                     FSR0L           equ	4073	;# 
+   616   000FEA                     FSR0H           equ	4074	;# 
+   617   000FEB                     PLUSW0          equ	4075	;# 
+   618   000FEC                     PREINC0         equ	4076	;# 
+   619   000FED                     POSTDEC0        equ	4077	;# 
+   620   000FEE                     POSTINC0        equ	4078	;# 
+   621   000FEF                     INDF0           equ	4079	;# 
+   622   000FF0                     INTCON3         equ	4080	;# 
+   623   000FF1                     INTCON2         equ	4081	;# 
+   624   000FF2                     INTCON          equ	4082	;# 
+   625   000FF3                     PROD            equ	4083	;# 
+   626   000FF3                     PRODL           equ	4083	;# 
+   627   000FF4                     PRODH           equ	4084	;# 
+   628   000FF5                     TABLAT          equ	4085	;# 
+   629   000FF6                     TBLPTR          equ	4086	;# 
+   630   000FF6                     TBLPTRL         equ	4086	;# 
+   631   000FF7                     TBLPTRH         equ	4087	;# 
+   632   000FF8                     TBLPTRU         equ	4088	;# 
+   633   000FF9                     PCLAT           equ	4089	;# 
+   634   000FF9                     PC              equ	4089	;# 
+   635   000FF9                     PCL             equ	4089	;# 
+   636   000FFA                     PCLATH          equ	4090	;# 
+   637   000FFB                     PCLATU          equ	4091	;# 
+   638   000FFC                     STKPTR          equ	4092	;# 
+   639   000FFD                     TOS             equ	4093	;# 
+   640   000FFD                     TOSL            equ	4093	;# 
+   641   000FFE                     TOSH            equ	4094	;# 
+   642   000FFF                     TOSU            equ	4095	;# 
+   643                           
+   644                           	psect	idataCOMRAM
+   645   001232                     __pidataCOMRAM:
+   646                           	callstack 0
+   647                           
+   648                           ;initializer for _port_registers
+   649   001232  80                 	db	128
+   650   001233  0F                 	db	15
+   651   001234  81                 	db	129
+   652   001235  0F                 	db	15
+   653   001236  82                 	db	130
+   654   001237  0F                 	db	15
+   655   001238  83                 	db	131
+   656   001239  0F                 	db	15
+   657   00123A  84                 	db	132
+   658   00123B  0F                 	db	15
+   659                           
+   660                           ;initializer for _lat_registers
+   661   00123C  89                 	db	137
+   662   00123D  0F                 	db	15
+   663   00123E  8A                 	db	138
+   664   00123F  0F                 	db	15
+   665   001240  8B                 	db	139
+   666   001241  0F                 	db	15
+   667   001242  8C                 	db	140
+   668   001243  0F                 	db	15
+   669   001244  8D                 	db	141
+   670   001245  0F                 	db	15
+   671                           
+   672                           ;initializer for _tris_registers
+   673   001246  92                 	db	146
+   674   001247  0F                 	db	15
+   675   001248  93                 	db	147
+   676   001249  0F                 	db	15
+   677   00124A  94                 	db	148
+   678   00124B  0F                 	db	15
+   679   00124C  95                 	db	149
+   680   00124D  0F                 	db	15
+   681   00124E  96                 	db	150
+   682   00124F  0F                 	db	15
+   683                           
+   684                           ;initializer for _led_2
+   685   001250  0A                 	db	10
+   686                           
+   687                           ;initializer for _led_1
+   688   001251  02                 	db	2
+   689                           
+   690                           	psect	nvCOMRAM
+   691   000029                     __pnvCOMRAM:
+   692                           	callstack 0
+   693   000029                     _Return:
+   694                           	callstack 0
+   695   000029                     	ds	1
+   696   000F84                     _PORTE          set	3972
+   697   000F83                     _PORTD          set	3971
+   698   000F82                     _PORTC          set	3970
+   699   000F81                     _PORTB          set	3969
+   700   000F80                     _PORTA          set	3968
+   701   000F8D                     _LATE           set	3981
+   702   000F8C                     _LATD           set	3980
+   703   000F8B                     _LATC           set	3979
+   704   000F8A                     _LATB           set	3978
+   705   000F89                     _LATA           set	3977
+   706   000F96                     _TRISE          set	3990
+   707   000F95                     _TRISD          set	3989
+   708   000F94                     _TRISC          set	3988
+   709   000F93                     _TRISB          set	3987
+   710   000F92                     _TRISA          set	3986
+   711                           
+   712                           ; #config settings
+   713                           
+   714                           	psect	cinit
+   715   001208                     __pcinit:
+   716                           	callstack 0
+   717   001208                     start_initialization:
+   718                           	callstack 0
+   719   001208                     __initialization:
+   720                           	callstack 0
+   721                           
+   722                           ; Initialize objects allocated to COMRAM (32 bytes)
+   723                           ; load TBLPTR registers with __pidataCOMRAM
+   724   001208  0E32               	movlw	low __pidataCOMRAM
+   725   00120A  6EF6               	movwf	tblptrl,c
+   726   00120C  0E12               	movlw	high __pidataCOMRAM
+   727   00120E  6EF7               	movwf	tblptrh,c
+   728   001210  0E00               	movlw	low (__pidataCOMRAM shr (0+16))
+   729   001212  6EF8               	movwf	tblptru,c
+   730   001214  EE00  F001         	lfsr	0,__pdataCOMRAM
+   731   001218  EE10 F020          	lfsr	1,32
+   732   00121C                     copy_data0:
+   733   00121C  0009               	tblrd		*+
+   734   00121E  CFF5 FFEE          	movff	tablat,postinc0
+   735   001222  50E5               	movf	postdec1,w,c
+   736   001224  50E1               	movf	fsr1l,w,c
+   737   001226  E1FA               	bnz	copy_data0
+   738   001228                     end_of_initialization:
+   739                           	callstack 0
+   740   001228                     __end_of__initialization:
+   741                           	callstack 0
+   742   001228  0E00               	movlw	low (__Lmediumconst shr (0+16))
+   743   00122A  6EF8               	movwf	tblptru,c
+   744   00122C  0100               	movlb	0
+   745   00122E  EF37  F009         	goto	_main	;jump to C main() function
+   746                           
+   747                           	psect	dataCOMRAM
+   748   000001                     __pdataCOMRAM:
+   749                           	callstack 0
+   750   000001                     _port_registers:
+   751                           	callstack 0
+   752   000001                     	ds	10
+   753   00000B                     _lat_registers:
+   754                           	callstack 0
+   755   00000B                     	ds	10
+   756   000015                     _tris_registers:
+   757                           	callstack 0
+   758   000015                     	ds	10
+   759   00001F                     _led_2:
+   760                           	callstack 0
+   761   00001F                     	ds	1
+   762   000020                     _led_1:
+   763                           	callstack 0
+   764   000020                     	ds	1
+   765                           
+   766                           	psect	cstackCOMRAM
+   767   000021                     __pcstackCOMRAM:
+   768                           	callstack 0
+   769   000021                     gpio_pin_direction_initialize@_pin_config:
+   770                           	callstack 0
+   771   000021                     gpio_pin_toggle_logic@_pin_config:
+   772                           	callstack 0
+   773                           
+   774                           ; 1 bytes @ 0x0
+   775   000021                     	ds	1
+   776   000022                     ??_gpio_pin_direction_initialize:
+   777   000022                     ??_gpio_pin_toggle_logic:
+   778                           
+   779                           ; 1 bytes @ 0x1
+   780   000022                     	ds	2
+   781   000024                     gpio_pin_toggle_logic@LocalErrorStatus:
+   782                           	callstack 0
+   783                           
+   784                           ; 1 bytes @ 0x3
+   785   000024                     	ds	1
+   786   000025                     ??_Application_LedControl:
+   787                           
+   788                           ; 1 bytes @ 0x4
+   789   000025                     	ds	2
+   790   000027                     gpio_pin_direction_initialize@LocalErrorStatus:
+   791                           	callstack 0
+   792   000027                     Application_LedControl@LocalStdReturn:
+   793                           	callstack 0
+   794                           
+   795                           ; 1 bytes @ 0x6
+   796   000027                     	ds	1
+   797   000028                     Application_Initialize@LocalStdReturn:
+   798                           	callstack 0
+   799   000028                     
+   800                           ; 1 bytes @ 0x7
+   801   000028                     	ds	1
+   802   000029                     
+   803                           ; 1 bytes @ 0x8
+   804 ;;
+   805 ;;Main: autosize = 0, tempsize = 0, incstack = 0, save=0
+   806 ;;
+   807 ;; *************** function _main *****************
+   808 ;; Defined at:
+   809 ;;		line 21 in file "application.c"
+   810 ;; Parameters:    Size  Location     Type
+   811 ;;		None
+   812 ;; Auto vars:     Size  Location     Type
+   813 ;;		None
+   814 ;; Return value:  Size  Location     Type
+   815 ;;                  2  158[None  ] int 
+   816 ;; Registers used:
+   817 ;;		wreg, fsr2l, fsr2h, status,2, status,0, prodl, prodh, cstack
+   818 ;; Tracked objects:
+   819 ;;		On entry : 0/0
+   820 ;;		On exit  : 0/0
+   821 ;;		Unchanged: 0/0
+   822 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   823 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   824 ;;      Locals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   825 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   826 ;;      Totals:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   827 ;;Total ram usage:        0 bytes
+   828 ;; Hardware stack levels required when called: 2
+   829 ;; This function calls:
+   830 ;;		_Application_Initialize
+   831 ;;		_Application_LedControl
+   832 ;; This function is called by:
+   833 ;;		Startup code after reset
+   834 ;; This function uses a non-reentrant model
+   835 ;;
+   836                           
+   837                           	psect	text0
+   838   00126E                     __ptext0:
+   839                           	callstack 0
+   840   00126E                     _main:
+   841                           	callstack 29
+   842   00126E                     
+   843                           ;application.c: 23:     Return = Application_Initialize();
+   844   00126E  EC29  F009         	call	_Application_Initialize	;wreg free
+   845   001272  6E29               	movwf	_Return^0,c
+   846   001274                     l159:
+   847                           
+   848                           ;application.c: 26:         (void)Application_LedControl();
+   849   001274  ECE1  F008         	call	_Application_LedControl	;wreg free
+   850   001278  EF3A  F009         	goto	l159
+   851   00127C  EFFE  F07F         	goto	start
+   852   001280                     __end_of_main:
+   853                           	callstack 0
+   854                           
+   855 ;; *************** function _Application_LedControl *****************
+   856 ;; Defined at:
+   857 ;;		line 41 in file "application.c"
+   858 ;; Parameters:    Size  Location     Type
+   859 ;;		None
+   860 ;; Auto vars:     Size  Location     Type
+   861 ;;  LocalStdRetu    1    6[COMRAM] unsigned char 
+   862 ;; Return value:  Size  Location     Type
+   863 ;;                  1    wreg      unsigned char 
+   864 ;; Registers used:
+   865 ;;		wreg, fsr2l, fsr2h, status,2, status,0, prodl, prodh, cstack
+   866 ;; Tracked objects:
+   867 ;;		On entry : 0/0
+   868 ;;		On exit  : 0/0
+   869 ;;		Unchanged: 0/0
+   870 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   871 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   872 ;;      Locals:         1       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   873 ;;      Temps:          2       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   874 ;;      Totals:         3       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   875 ;;Total ram usage:        3 bytes
+   876 ;; Hardware stack levels used: 1
+   877 ;; Hardware stack levels required when called: 1
+   878 ;; This function calls:
+   879 ;;		_gpio_pin_toggle_logic
+   880 ;; This function is called by:
+   881 ;;		_main
+   882 ;; This function uses a non-reentrant model
+   883 ;;
+   884                           
+   885                           	psect	text1
+   886   0011C2                     __ptext1:
+   887                           	callstack 0
+   888   0011C2                     _Application_LedControl:
+   889                           	callstack 29
+   890   0011C2                     
+   891                           ;application.c: 42:     Std_ReturnType LocalStdReturn = ((Std_ReturnType)0x01);
+   892   0011C2  0E01               	movlw	1
+   893   0011C4  6E27               	movwf	Application_LedControl@LocalStdReturn^0,c
+   894   0011C6                     
+   895                           ;application.c: 44:     _delay((unsigned long)((500)*(8000000UL/4000.0)));
+   896   0011C6  0E06               	movlw	6
+   897   0011C8  6E26               	movwf	(??_Application_LedControl+1)^0,c
+   898   0011CA  0E13               	movlw	19
+   899   0011CC  6E25               	movwf	??_Application_LedControl^0,c
+   900   0011CE  0EAE               	movlw	174
+   901   0011D0                     u437:
+   902   0011D0  2EE8               	decfsz	wreg,f,c
+   903   0011D2  D7FE               	bra	u437
+   904   0011D4  2E25               	decfsz	??_Application_LedControl^0,f,c
+   905   0011D6  D7FC               	bra	u437
+   906   0011D8  2E26               	decfsz	(??_Application_LedControl+1)^0,f,c
+   907   0011DA  D7FA               	bra	u437
+   908   0011DC                     
+   909                           ;application.c: 45:     LocalStdReturn &= gpio_pin_toggle_logic(&led_1);
+   910   0011DC  0E20               	movlw	low _led_1
+   911   0011DE  6E21               	movwf	gpio_pin_toggle_logic@_pin_config^0,c
+   912   0011E0  EC9E  F008         	call	_gpio_pin_toggle_logic	;wreg free
+   913   0011E4  1627               	andwf	Application_LedControl@LocalStdReturn^0,f,c
+   914   0011E6                     
+   915                           ;application.c: 46:     LocalStdReturn &= gpio_pin_toggle_logic(&led_2);
+   916   0011E6  0E1F               	movlw	low _led_2
+   917   0011E8  6E21               	movwf	gpio_pin_toggle_logic@_pin_config^0,c
+   918   0011EA  EC9E  F008         	call	_gpio_pin_toggle_logic	;wreg free
+   919   0011EE  1627               	andwf	Application_LedControl@LocalStdReturn^0,f,c
+   920   0011F0                     
+   921                           ;application.c: 47:     _delay((unsigned long)((500)*(8000000UL/4000.0)));
+   922   0011F0  0E06               	movlw	6
+   923   0011F2  6E26               	movwf	(??_Application_LedControl+1)^0,c
+   924   0011F4  0E13               	movlw	19
+   925   0011F6  6E25               	movwf	??_Application_LedControl^0,c
+   926   0011F8  0EAE               	movlw	174
+   927   0011FA                     u447:
+   928   0011FA  2EE8               	decfsz	wreg,f,c
+   929   0011FC  D7FE               	bra	u447
+   930   0011FE  2E25               	decfsz	??_Application_LedControl^0,f,c
+   931   001200  D7FC               	bra	u447
+   932   001202  2E26               	decfsz	(??_Application_LedControl+1)^0,f,c
+   933   001204  D7FA               	bra	u447
+   934   001206  0012               	return		;funcret
+   935   001208                     __end_of_Application_LedControl:
+   936                           	callstack 0
+   937                           
+   938 ;; *************** function _gpio_pin_toggle_logic *****************
+   939 ;; Defined at:
+   940 ;;		line 120 in file "MCAL/GPIO/hal_gpio.c"
+   941 ;; Parameters:    Size  Location     Type
+   942 ;;  _pin_config     1    0[COMRAM] PTR const struct .
+   943 ;;		 -> led_2(1), led_1(1), 
+   944 ;; Auto vars:     Size  Location     Type
+   945 ;;  LocalErrorSt    1    3[COMRAM] unsigned char 
+   946 ;; Return value:  Size  Location     Type
+   947 ;;                  1    wreg      unsigned char 
+   948 ;; Registers used:
+   949 ;;		wreg, fsr2l, fsr2h, status,2, status,0, prodl, prodh
+   950 ;; Tracked objects:
+   951 ;;		On entry : 0/0
+   952 ;;		On exit  : 0/0
+   953 ;;		Unchanged: 0/0
+   954 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+   955 ;;      Params:         1       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   956 ;;      Locals:         1       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   957 ;;      Temps:          2       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   958 ;;      Totals:         4       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+   959 ;;Total ram usage:        4 bytes
+   960 ;; Hardware stack levels used: 1
+   961 ;; This function calls:
+   962 ;;		Nothing
+   963 ;; This function is called by:
+   964 ;;		_Application_LedControl
+   965 ;; This function uses a non-reentrant model
+   966 ;;
+   967                           
+   968                           	psect	text2
+   969   00113C                     __ptext2:
+   970                           	callstack 0
+   971   00113C                     _gpio_pin_toggle_logic:
+   972                           	callstack 29
+   973   00113C                     
+   974                           ;MCAL/GPIO/hal_gpio.c: 121:     Std_ReturnType LocalErrorStatus = ((Std_ReturnType)0x01)
+      +                          ;
+   975   00113C  0E01               	movlw	1
+   976   00113E  6E24               	movwf	gpio_pin_toggle_logic@LocalErrorStatus^0,c
+   977                           
+   978                           ;MCAL/GPIO/hal_gpio.c: 123:     if(((void*)0) == _pin_config)
+   979   001140  5021               	movf	gpio_pin_toggle_logic@_pin_config^0,w,c
+   980   001142  A4D8               	btfss	status,2,c
+   981   001144  EFA6  F008         	goto	u391
+   982   001148  EFA8  F008         	goto	u390
+   983   00114C                     u391:
+   984   00114C  EFAC  F008         	goto	l1154
+   985   001150                     u390:
+   986   001150                     
+   987                           ;MCAL/GPIO/hal_gpio.c: 124:     {;MCAL/GPIO/hal_gpio.c: 125:         LocalErrorStatus = 
+      +                          ((Std_ReturnType)0x02);
+   988   001150  0E02               	movlw	2
+   989   001152  6E24               	movwf	gpio_pin_toggle_logic@LocalErrorStatus^0,c
+   990                           
+   991                           ;MCAL/GPIO/hal_gpio.c: 126:     }
+   992   001154  EFDF  F008         	goto	l1160
+   993   001158                     l1154:
+   994   001158  5021               	movf	gpio_pin_toggle_logic@_pin_config^0,w,c
+   995   00115A  6ED9               	movwf	fsr2l,c
+   996   00115C  6ADA               	clrf	fsr2h,c
+   997   00115E  30DF               	rrcf	223,w,c
+   998   001160  32E8               	rrcf	wreg,f,c
+   999   001162  32E8               	rrcf	wreg,f,c
+  1000   001164  0B07               	andlw	7
+  1001   001166  6E22               	movwf	??_gpio_pin_toggle_logic^0,c
+  1002   001168  0E08               	movlw	8
+  1003   00116A  6022               	cpfslt	??_gpio_pin_toggle_logic^0,c
+  1004   00116C  EFBA  F008         	goto	u401
+  1005   001170  EFBC  F008         	goto	u400
+  1006   001174                     u401:
+  1007   001174  EFCA  F008         	goto	l102
+  1008   001178                     u400:
+  1009   001178  5021               	movf	gpio_pin_toggle_logic@_pin_config^0,w,c
+  1010   00117A  6ED9               	movwf	fsr2l,c
+  1011   00117C  6ADA               	clrf	fsr2h,c
+  1012   00117E  50DF               	movf	223,w,c
+  1013   001180  0B07               	andlw	7
+  1014   001182  6E22               	movwf	??_gpio_pin_toggle_logic^0,c
+  1015   001184  0E04               	movlw	4
+  1016   001186  6422               	cpfsgt	??_gpio_pin_toggle_logic^0,c
+  1017   001188  EFC8  F008         	goto	u411
+  1018   00118C  EFCA  F008         	goto	u410
+  1019   001190                     u411:
+  1020   001190  EFCD  F008         	goto	l1158
+  1021   001194                     u410:
+  1022   001194                     l102:
+  1023                           
+  1024                           ;MCAL/GPIO/hal_gpio.c: 128:     {;MCAL/GPIO/hal_gpio.c: 129:         LocalErrorStatus = 
+      +                          ((Std_ReturnType)0x00);
+  1025   001194  6A24               	clrf	gpio_pin_toggle_logic@LocalErrorStatus^0,c
+  1026                           
+  1027                           ;MCAL/GPIO/hal_gpio.c: 130:     }
+  1028   001196  EFDF  F008         	goto	l1160
+  1029   00119A                     l1158:
+  1030                           
+  1031                           ;MCAL/GPIO/hal_gpio.c: 132:     {;MCAL/GPIO/hal_gpio.c: 133:         ((*lat_registers[_p
+      +                          in_config->port] >> _pin_config->pin) & ((uint8)1));
+  1032   00119A  5021               	movf	gpio_pin_toggle_logic@_pin_config^0,w,c
+  1033   00119C  6ED9               	movwf	fsr2l,c
+  1034   00119E  6ADA               	clrf	fsr2h,c
+  1035   0011A0  50DF               	movf	223,w,c
+  1036   0011A2  0B07               	andlw	7
+  1037   0011A4  0D02               	mullw	2
+  1038   0011A6  50F3               	movf	243,w,c
+  1039   0011A8  0F0B               	addlw	low _lat_registers
+  1040   0011AA  6ED9               	movwf	fsr2l,c
+  1041   0011AC  6ADA               	clrf	fsr2h,c
+  1042   0011AE  CFDE F022          	movff	postinc2,??_gpio_pin_toggle_logic
+  1043   0011B2  CFDD F023          	movff	postdec2,??_gpio_pin_toggle_logic+1
+  1044   0011B6  C022  FFD9         	movff	??_gpio_pin_toggle_logic,fsr2l
+  1045   0011BA  C023  FFDA         	movff	??_gpio_pin_toggle_logic+1,fsr2h
+  1046   0011BE                     l1160:
+  1047                           
+  1048                           ;MCAL/GPIO/hal_gpio.c: 136:     return LocalErrorStatus;
+  1049   0011BE  5024               	movf	gpio_pin_toggle_logic@LocalErrorStatus^0,w,c
+  1050   0011C0  0012               	return		;funcret
+  1051   0011C2                     __end_of_gpio_pin_toggle_logic:
+  1052                           	callstack 0
+  1053                           
+  1054 ;; *************** function _Application_Initialize *****************
+  1055 ;; Defined at:
+  1056 ;;		line 32 in file "application.c"
+  1057 ;; Parameters:    Size  Location     Type
+  1058 ;;		None
+  1059 ;; Auto vars:     Size  Location     Type
+  1060 ;;  LocalStdRetu    1    7[COMRAM] unsigned char 
+  1061 ;; Return value:  Size  Location     Type
+  1062 ;;                  1    wreg      unsigned char 
+  1063 ;; Registers used:
+  1064 ;;		wreg, fsr2l, fsr2h, status,2, status,0, prodl, prodh, cstack
+  1065 ;; Tracked objects:
+  1066 ;;		On entry : 0/0
+  1067 ;;		On exit  : 0/0
+  1068 ;;		Unchanged: 0/0
+  1069 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+  1070 ;;      Params:         0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1071 ;;      Locals:         1       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1072 ;;      Temps:          0       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1073 ;;      Totals:         1       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1074 ;;Total ram usage:        1 bytes
+  1075 ;; Hardware stack levels used: 1
+  1076 ;; Hardware stack levels required when called: 1
+  1077 ;; This function calls:
+  1078 ;;		_gpio_pin_direction_initialize
+  1079 ;; This function is called by:
+  1080 ;;		_main
+  1081 ;; This function uses a non-reentrant model
+  1082 ;;
+  1083                           
+  1084                           	psect	text3
+  1085   001252                     __ptext3:
+  1086                           	callstack 0
+  1087   001252                     _Application_Initialize:
+  1088                           	callstack 29
+  1089   001252                     
+  1090                           ;application.c: 33:     Std_ReturnType LocalStdReturn = ((Std_ReturnType)0x01);
+  1091   001252  0E01               	movlw	1
+  1092   001254  6E28               	movwf	Application_Initialize@LocalStdReturn^0,c
+  1093   001256                     
+  1094                           ;application.c: 35:     LocalStdReturn &= gpio_pin_direction_initialize(&led_1);
+  1095   001256  0E20               	movlw	low _led_1
+  1096   001258  6E21               	movwf	gpio_pin_direction_initialize@_pin_config^0,c
+  1097   00125A  EC01  F008         	call	_gpio_pin_direction_initialize	;wreg free
+  1098   00125E  1628               	andwf	Application_Initialize@LocalStdReturn^0,f,c
+  1099   001260                     
+  1100                           ;application.c: 36:     LocalStdReturn &= gpio_pin_direction_initialize(&led_2);
+  1101   001260  0E1F               	movlw	low _led_2
+  1102   001262  6E21               	movwf	gpio_pin_direction_initialize@_pin_config^0,c
+  1103   001264  EC01  F008         	call	_gpio_pin_direction_initialize	;wreg free
+  1104   001268  1628               	andwf	Application_Initialize@LocalStdReturn^0,f,c
+  1105                           
+  1106                           ;application.c: 38:     return LocalStdReturn;
+  1107   00126A  5028               	movf	Application_Initialize@LocalStdReturn^0,w,c
+  1108   00126C  0012               	return		;funcret
+  1109   00126E                     __end_of_Application_Initialize:
+  1110                           	callstack 0
+  1111                           
+  1112 ;; *************** function _gpio_pin_direction_initialize *****************
+  1113 ;; Defined at:
+  1114 ;;		line 33 in file "MCAL/GPIO/hal_gpio.c"
+  1115 ;; Parameters:    Size  Location     Type
+  1116 ;;  _pin_config     1    0[COMRAM] PTR const struct .
+  1117 ;;		 -> led_2(1), led_1(1), 
+  1118 ;; Auto vars:     Size  Location     Type
+  1119 ;;  LocalErrorSt    1    6[COMRAM] unsigned char 
+  1120 ;; Return value:  Size  Location     Type
+  1121 ;;                  1    wreg      unsigned char 
+  1122 ;; Registers used:
+  1123 ;;		wreg, fsr2l, fsr2h, status,2, status,0, prodl, prodh
+  1124 ;; Tracked objects:
+  1125 ;;		On entry : 0/0
+  1126 ;;		On exit  : 0/0
+  1127 ;;		Unchanged: 0/0
+  1128 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7   BANK8   BANK9  BANK10  BANK1
+      +1  BANK12  BANK13  BANK14  BANK15
+  1129 ;;      Params:         1       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1130 ;;      Locals:         1       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1131 ;;      Temps:          5       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1132 ;;      Totals:         7       0       0       0       0       0       0       0       0       0       0       0       
+      +0       0       0       0       0
+  1133 ;;Total ram usage:        7 bytes
+  1134 ;; Hardware stack levels used: 1
+  1135 ;; This function calls:
+  1136 ;;		Nothing
+  1137 ;; This function is called by:
+  1138 ;;		_Application_Initialize
+  1139 ;;		_gpio_pin_initialize
+  1140 ;; This function uses a non-reentrant model
+  1141 ;;
+  1142                           
+  1143                           	psect	text4
+  1144   001002                     __ptext4:
+  1145                           	callstack 0
+  1146   001002                     _gpio_pin_direction_initialize:
+  1147                           	callstack 29
+  1148   001002                     
+  1149                           ;MCAL/GPIO/hal_gpio.c: 34:     Std_ReturnType LocalErrorStatus = ((Std_ReturnType)0x01);
+  1150   001002  0E01               	movlw	1
+  1151   001004  6E27               	movwf	gpio_pin_direction_initialize@LocalErrorStatus^0,c
+  1152                           
+  1153                           ;MCAL/GPIO/hal_gpio.c: 36:     if(((void*)0) == _pin_config)
+  1154   001006  5021               	movf	gpio_pin_direction_initialize@_pin_config^0,w,c
+  1155   001008  A4D8               	btfss	status,2,c
+  1156   00100A  EF09  F008         	goto	u331
+  1157   00100E  EF0B  F008         	goto	u330
+  1158   001012                     u331:
+  1159   001012  EF0F  F008         	goto	l1134
+  1160   001016                     u330:
+  1161   001016                     
+  1162                           ;MCAL/GPIO/hal_gpio.c: 37:     {;MCAL/GPIO/hal_gpio.c: 38:         LocalErrorStatus = ((
+      +                          Std_ReturnType)0x02);
+  1163   001016  0E02               	movlw	2
+  1164   001018  6E27               	movwf	gpio_pin_direction_initialize@LocalErrorStatus^0,c
+  1165                           
+  1166                           ;MCAL/GPIO/hal_gpio.c: 39:     }
+  1167   00101A  EF9C  F008         	goto	l1146
+  1168   00101E                     l1134:
+  1169   00101E  5021               	movf	gpio_pin_direction_initialize@_pin_config^0,w,c
+  1170   001020  6ED9               	movwf	fsr2l,c
+  1171   001022  6ADA               	clrf	fsr2h,c
+  1172   001024  30DF               	rrcf	223,w,c
+  1173   001026  32E8               	rrcf	wreg,f,c
+  1174   001028  32E8               	rrcf	wreg,f,c
+  1175   00102A  0B07               	andlw	7
+  1176   00102C  6E22               	movwf	??_gpio_pin_direction_initialize^0,c
+  1177   00102E  0E08               	movlw	8
+  1178   001030  6022               	cpfslt	??_gpio_pin_direction_initialize^0,c
+  1179   001032  EF1D  F008         	goto	u341
+  1180   001036  EF1F  F008         	goto	u340
+  1181   00103A                     u341:
+  1182   00103A  EF2D  F008         	goto	l52
+  1183   00103E                     u340:
+  1184   00103E  5021               	movf	gpio_pin_direction_initialize@_pin_config^0,w,c
+  1185   001040  6ED9               	movwf	fsr2l,c
+  1186   001042  6ADA               	clrf	fsr2h,c
+  1187   001044  50DF               	movf	223,w,c
+  1188   001046  0B07               	andlw	7
+  1189   001048  6E22               	movwf	??_gpio_pin_direction_initialize^0,c
+  1190   00104A  0E04               	movlw	4
+  1191   00104C  6422               	cpfsgt	??_gpio_pin_direction_initialize^0,c
+  1192   00104E  EF2B  F008         	goto	u351
+  1193   001052  EF2D  F008         	goto	u350
+  1194   001056                     u351:
+  1195   001056  EF86  F008         	goto	l1144
+  1196   00105A                     u350:
+  1197   00105A                     l52:
+  1198                           
+  1199                           ;MCAL/GPIO/hal_gpio.c: 41:     {;MCAL/GPIO/hal_gpio.c: 42:         LocalErrorStatus = ((
+      +                          Std_ReturnType)0x00);
+  1200   00105A  6A27               	clrf	gpio_pin_direction_initialize@LocalErrorStatus^0,c
+  1201                           
+  1202                           ;MCAL/GPIO/hal_gpio.c: 43:     }
+  1203   00105C  EF9C  F008         	goto	l1146
+  1204   001060                     l1138:
+  1205   001060  5021               	movf	gpio_pin_direction_initialize@_pin_config^0,w,c
+  1206   001062  6ED9               	movwf	fsr2l,c
+  1207   001064  6ADA               	clrf	fsr2h,c
+  1208   001066  30DF               	rrcf	223,w,c
+  1209   001068  32E8               	rrcf	wreg,f,c
+  1210   00106A  32E8               	rrcf	wreg,f,c
+  1211   00106C  0B07               	andlw	7
+  1212   00106E  6E22               	movwf	??_gpio_pin_direction_initialize^0,c
+  1213   001070  0E01               	movlw	1
+  1214   001072  6E23               	movwf	(??_gpio_pin_direction_initialize+1)^0,c
+  1215   001074  2A22               	incf	??_gpio_pin_direction_initialize^0,f,c
+  1216   001076  EF3F  F008         	goto	u364
+  1217   00107A                     u365:
+  1218   00107A  90D8               	bcf	status,0,c
+  1219   00107C  3623               	rlcf	(??_gpio_pin_direction_initialize+1)^0,f,c
+  1220   00107E                     u364:
+  1221   00107E  2E22               	decfsz	??_gpio_pin_direction_initialize^0,f,c
+  1222   001080  EF3D  F008         	goto	u365
+  1223   001084  5023               	movf	(??_gpio_pin_direction_initialize+1)^0,w,c
+  1224   001086  0AFF               	xorlw	255
+  1225   001088  6E24               	movwf	(??_gpio_pin_direction_initialize+2)^0,c
+  1226   00108A  5021               	movf	gpio_pin_direction_initialize@_pin_config^0,w,c
+  1227   00108C  6ED9               	movwf	fsr2l,c
+  1228   00108E  6ADA               	clrf	fsr2h,c
+  1229   001090  50DF               	movf	223,w,c
+  1230   001092  0B07               	andlw	7
+  1231   001094  0D02               	mullw	2
+  1232   001096  50F3               	movf	243,w,c
+  1233   001098  0F15               	addlw	low _tris_registers
+  1234   00109A  6ED9               	movwf	fsr2l,c
+  1235   00109C  6ADA               	clrf	fsr2h,c
+  1236   00109E  CFDE F025          	movff	postinc2,??_gpio_pin_direction_initialize+3
+  1237   0010A2  CFDD F026          	movff	postdec2,??_gpio_pin_direction_initialize+4
+  1238   0010A6  C025  FFD9         	movff	??_gpio_pin_direction_initialize+3,fsr2l
+  1239   0010AA  C026  FFDA         	movff	??_gpio_pin_direction_initialize+4,fsr2h
+  1240   0010AE  5024               	movf	(??_gpio_pin_direction_initialize+2)^0,w,c
+  1241   0010B0  16DF               	andwf	indf2,f,c
+  1242   0010B2  EF9C  F008         	goto	l1146
+  1243   0010B6                     l1140:
+  1244   0010B6  5021               	movf	gpio_pin_direction_initialize@_pin_config^0,w,c
+  1245   0010B8  6ED9               	movwf	fsr2l,c
+  1246   0010BA  6ADA               	clrf	fsr2h,c
+  1247   0010BC  30DF               	rrcf	223,w,c
+  1248   0010BE  32E8               	rrcf	wreg,f,c
+  1249   0010C0  32E8               	rrcf	wreg,f,c
+  1250   0010C2  0B07               	andlw	7
+  1251   0010C4  6E22               	movwf	??_gpio_pin_direction_initialize^0,c
+  1252   0010C6  0E01               	movlw	1
+  1253   0010C8  6E23               	movwf	(??_gpio_pin_direction_initialize+1)^0,c
+  1254   0010CA  2A22               	incf	??_gpio_pin_direction_initialize^0,f,c
+  1255   0010CC  EF6A  F008         	goto	u374
+  1256   0010D0                     u375:
+  1257   0010D0  90D8               	bcf	status,0,c
+  1258   0010D2  3623               	rlcf	(??_gpio_pin_direction_initialize+1)^0,f,c
+  1259   0010D4                     u374:
+  1260   0010D4  2E22               	decfsz	??_gpio_pin_direction_initialize^0,f,c
+  1261   0010D6  EF68  F008         	goto	u375
+  1262   0010DA  5023               	movf	(??_gpio_pin_direction_initialize+1)^0,w,c
+  1263   0010DC  0AFF               	xorlw	255
+  1264   0010DE  6E24               	movwf	(??_gpio_pin_direction_initialize+2)^0,c
+  1265   0010E0  5021               	movf	gpio_pin_direction_initialize@_pin_config^0,w,c
+  1266   0010E2  6ED9               	movwf	fsr2l,c
+  1267   0010E4  6ADA               	clrf	fsr2h,c
+  1268   0010E6  50DF               	movf	223,w,c
+  1269   0010E8  0B07               	andlw	7
+  1270   0010EA  0D02               	mullw	2
+  1271   0010EC  50F3               	movf	243,w,c
+  1272   0010EE  0F15               	addlw	low _tris_registers
+  1273   0010F0  6ED9               	movwf	fsr2l,c
+  1274   0010F2  6ADA               	clrf	fsr2h,c
+  1275   0010F4  CFDE F025          	movff	postinc2,??_gpio_pin_direction_initialize+3
+  1276   0010F8  CFDD F026          	movff	postdec2,??_gpio_pin_direction_initialize+4
+  1277   0010FC  C025  FFD9         	movff	??_gpio_pin_direction_initialize+3,fsr2l
+  1278   001100  C026  FFDA         	movff	??_gpio_pin_direction_initialize+4,fsr2h
+  1279   001104  5024               	movf	(??_gpio_pin_direction_initialize+2)^0,w,c
+  1280   001106  16DF               	andwf	indf2,f,c
+  1281   001108  EF9C  F008         	goto	l1146
+  1282   00110C                     l1144:
+  1283   00110C  5021               	movf	gpio_pin_direction_initialize@_pin_config^0,w,c
+  1284   00110E  6ED9               	movwf	fsr2l,c
+  1285   001110  6ADA               	clrf	fsr2h,c
+  1286   001112  BCDF               	btfsc	indf2,6,c
+  1287   001114  EF8E  F008         	goto	u381
+  1288   001118  EF91  F008         	goto	u380
+  1289   00111C                     u381:
+  1290   00111C  0E01               	movlw	1
+  1291   00111E  EF92  F008         	goto	u386
+  1292   001122                     u380:
+  1293   001122  0E00               	movlw	0
+  1294   001124                     u386:
+  1295                           
+  1296                           ; Switch size 1, requested type "simple"
+  1297                           ; Number of cases is 2, Range of values is 0 to 1
+  1298                           ; switch strategies available:
+  1299                           ; Name         Instructions Cycles
+  1300                           ; simple_byte            7     4 (average)
+  1301                           ;	Chosen strategy is simple_byte
+  1302   001124  0A00               	xorlw	0	; case 0
+  1303   001126  B4D8               	btfsc	status,2,c
+  1304   001128  EF30  F008         	goto	l1138
+  1305   00112C  0A01               	xorlw	1	; case 1
+  1306   00112E  B4D8               	btfsc	status,2,c
+  1307   001130  EF5B  F008         	goto	l1140
+  1308   001134  EF2D  F008         	goto	l52
+  1309   001138                     l1146:
+  1310                           
+  1311                           ;MCAL/GPIO/hal_gpio.c: 54:     return LocalErrorStatus;
+  1312   001138  5027               	movf	gpio_pin_direction_initialize@LocalErrorStatus^0,w,c
+  1313   00113A  0012               	return		;funcret
+  1314   00113C                     __end_of_gpio_pin_direction_initialize:
+  1315                           	callstack 0
+  1316                           
+  1317                           	psect	smallconst
+  1318   001000                     __psmallconst:
+  1319                           	callstack 0
+  1320   001000  00                 	db	0
+  1321   001001  00                 	db	0	; dummy byte at the end
+  1322   001000                     __smallconst    set	__psmallconst
+  1323   001000                     __mediumconst   set	__psmallconst
+  1324   000002                     __activetblptr  equ	2
+  1325                           
+  1326                           	psect	rparam
+  1327   000001                     ___rparam_used  equ	1
+  1328   000000                     ___param_bank   equ	0
+  1329   000000                     __Lparam        equ	__Lrparam
+  1330   000000                     __Hparam        equ	__Hrparam
+  1331                           
+  1332                           	psect	config
+  1333                           
+  1334                           ; Padding undefined space
+  1335   300000                     	org	3145728
+  1336   300000  FF                 	db	255
+  1337                           
+  1338                           ;Config register CONFIG1H @ 0x300001
+  1339                           ;	Oscillator Selection bits
+  1340                           ;	OSC = HS, HS oscillator
+  1341                           ;	Fail-Safe Clock Monitor Enable bit
+  1342                           ;	FCMEN = OFF, Fail-Safe Clock Monitor disabled
+  1343                           ;	Internal/External Oscillator Switchover bit
+  1344                           ;	IESO = OFF, Oscillator Switchover mode disabled
+  1345   300001                     	org	3145729
+  1346   300001  02                 	db	2
+  1347                           
+  1348                           ;Config register CONFIG2L @ 0x300002
+  1349                           ;	Power-up Timer Enable bit
+  1350                           ;	PWRT = OFF, PWRT disabled
+  1351                           ;	Brown-out Reset Enable bits
+  1352                           ;	BOREN = SBORDIS, Brown-out Reset enabled in hardware only (SBOREN is disabled)
+  1353                           ;	Brown Out Reset Voltage bits
+  1354                           ;	BORV = 3, Minimum setting
+  1355   300002                     	org	3145730
+  1356   300002  1F                 	db	31
+  1357                           
+  1358                           ;Config register CONFIG2H @ 0x300003
+  1359                           ;	Watchdog Timer Enable bit
+  1360                           ;	WDT = ON, WDT enabled
+  1361                           ;	Watchdog Timer Postscale Select bits
+  1362                           ;	WDTPS = 32768, 1:32768
+  1363   300003                     	org	3145731
+  1364   300003  1F                 	db	31
+  1365                           
+  1366                           ; Padding undefined space
+  1367   300004                     	org	3145732
+  1368   300004  FF                 	db	255
+  1369                           
+  1370                           ;Config register CONFIG3H @ 0x300005
+  1371                           ;	CCP2 MUX bit
+  1372                           ;	CCP2MX = PORTC, CCP2 input/output is multiplexed with RC1
+  1373                           ;	PORTB A/D Enable bit
+  1374                           ;	PBADEN = ON, PORTB<4:0> pins are configured as analog input channels on Reset
+  1375                           ;	Low-Power Timer1 Oscillator Enable bit
+  1376                           ;	LPT1OSC = OFF, Timer1 configured for higher power operation
+  1377                           ;	MCLR Pin Enable bit
+  1378                           ;	MCLRE = ON, MCLR pin enabled; RE3 input pin disabled
+  1379   300005                     	org	3145733
+  1380   300005  83                 	db	131
+  1381                           
+  1382                           ;Config register CONFIG4L @ 0x300006
+  1383                           ;	Stack Full/Underflow Reset Enable bit
+  1384                           ;	STVREN = ON, Stack full/underflow will cause Reset
+  1385                           ;	Single-Supply ICSP Enable bit
+  1386                           ;	LVP = ON, Single-Supply ICSP enabled
+  1387                           ;	Extended Instruction Set Enable bit
+  1388                           ;	XINST = OFF, Instruction set extension and Indexed Addressing mode disabled (Legacy mo
+      +                          de)
+  1389                           ;	Background Debugger Enable bit
+  1390                           ;	DEBUG = 0x1, unprogrammed default
+  1391   300006                     	org	3145734
+  1392   300006  85                 	db	133
+  1393                           
+  1394                           ; Padding undefined space
+  1395   300007                     	org	3145735
+  1396   300007  FF                 	db	255
+  1397                           
+  1398                           ;Config register CONFIG5L @ 0x300008
+  1399                           ;	Code Protection bit
+  1400                           ;	CP0 = OFF, Block 0 (000800-003FFFh) not code-protected
+  1401                           ;	Code Protection bit
+  1402                           ;	CP1 = OFF, Block 1 (004000-007FFFh) not code-protected
+  1403                           ;	Code Protection bit
+  1404                           ;	CP2 = OFF, Block 2 (008000-00BFFFh) not code-protected
+  1405                           ;	Code Protection bit
+  1406                           ;	CP3 = OFF, Block 3 (00C000-00FFFFh) not code-protected
+  1407   300008                     	org	3145736
+  1408   300008  0F                 	db	15
+  1409                           
+  1410                           ;Config register CONFIG5H @ 0x300009
+  1411                           ;	Boot Block Code Protection bit
+  1412                           ;	CPB = OFF, Boot block (000000-0007FFh) not code-protected
+  1413                           ;	Data EEPROM Code Protection bit
+  1414                           ;	CPD = OFF, Data EEPROM not code-protected
+  1415   300009                     	org	3145737
+  1416   300009  C0                 	db	192
+  1417                           
+  1418                           ;Config register CONFIG6L @ 0x30000A
+  1419                           ;	Write Protection bit
+  1420                           ;	WRT0 = OFF, Block 0 (000800-003FFFh) not write-protected
+  1421                           ;	Write Protection bit
+  1422                           ;	WRT1 = OFF, Block 1 (004000-007FFFh) not write-protected
+  1423                           ;	Write Protection bit
+  1424                           ;	WRT2 = OFF, Block 2 (008000-00BFFFh) not write-protected
+  1425                           ;	Write Protection bit
+  1426                           ;	WRT3 = OFF, Block 3 (00C000-00FFFFh) not write-protected
+  1427   30000A                     	org	3145738
+  1428   30000A  0F                 	db	15
+  1429                           
+  1430                           ;Config register CONFIG6H @ 0x30000B
+  1431                           ;	Configuration Register Write Protection bit
+  1432                           ;	WRTC = OFF, Configuration registers (300000-3000FFh) not write-protected
+  1433                           ;	Boot Block Write Protection bit
+  1434                           ;	WRTB = OFF, Boot Block (000000-0007FFh) not write-protected
+  1435                           ;	Data EEPROM Write Protection bit
+  1436                           ;	WRTD = OFF, Data EEPROM not write-protected
+  1437   30000B                     	org	3145739
+  1438   30000B  E0                 	db	224
+  1439                           
+  1440                           ;Config register CONFIG7L @ 0x30000C
+  1441                           ;	Table Read Protection bit
+  1442                           ;	EBTR0 = OFF, Block 0 (000800-003FFFh) not protected from table reads executed in other
+      +                           blocks
+  1443                           ;	Table Read Protection bit
+  1444                           ;	EBTR1 = OFF, Block 1 (004000-007FFFh) not protected from table reads executed in other
+      +                           blocks
+  1445                           ;	Table Read Protection bit
+  1446                           ;	EBTR2 = OFF, Block 2 (008000-00BFFFh) not protected from table reads executed in other
+      +                           blocks
+  1447                           ;	Table Read Protection bit
+  1448                           ;	EBTR3 = OFF, Block 3 (00C000-00FFFFh) not protected from table reads executed in other
+      +                           blocks
+  1449   30000C                     	org	3145740
+  1450   30000C  0F                 	db	15
+  1451                           
+  1452                           ;Config register CONFIG7H @ 0x30000D
+  1453                           ;	Boot Block Table Read Protection bit
+  1454                           ;	EBTRB = OFF, Boot Block (000000-0007FFh) not protected from table reads executed in ot
+      +                          her blocks
+  1455   30000D                     	org	3145741
+  1456   30000D  40                 	db	64
+  1457                           tosu	equ	0xFFF
+  1458                           tosh	equ	0xFFE
+  1459                           tosl	equ	0xFFD
+  1460                           stkptr	equ	0xFFC
+  1461                           pclatu	equ	0xFFB
+  1462                           pclath	equ	0xFFA
+  1463                           pcl	equ	0xFF9
+  1464                           tblptru	equ	0xFF8
+  1465                           tblptrh	equ	0xFF7
+  1466                           tblptrl	equ	0xFF6
+  1467                           tablat	equ	0xFF5
+  1468                           prodh	equ	0xFF4
+  1469                           prodl	equ	0xFF3
+  1470                           indf0	equ	0xFEF
+  1471                           postinc0	equ	0xFEE
+  1472                           postdec0	equ	0xFED
+  1473                           preinc0	equ	0xFEC
+  1474                           plusw0	equ	0xFEB
+  1475                           fsr0h	equ	0xFEA
+  1476                           fsr0l	equ	0xFE9
+  1477                           wreg	equ	0xFE8
+  1478                           indf1	equ	0xFE7
+  1479                           postinc1	equ	0xFE6
+  1480                           postdec1	equ	0xFE5
+  1481                           preinc1	equ	0xFE4
+  1482                           plusw1	equ	0xFE3
+  1483                           fsr1h	equ	0xFE2
+  1484                           fsr1l	equ	0xFE1
+  1485                           bsr	equ	0xFE0
+  1486                           indf2	equ	0xFDF
+  1487                           postinc2	equ	0xFDE
+  1488                           postdec2	equ	0xFDD
+  1489                           preinc2	equ	0xFDC
+  1490                           plusw2	equ	0xFDB
+  1491                           fsr2h	equ	0xFDA
+  1492                           fsr2l	equ	0xFD9
+  1493                           status	equ	0xFD8
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        32
+    BSS         0
+    Persistent  1
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMRAM          127      8      41
+    BANK0           128      0       0
+    BANK1           256      0       0
+    BANK2           256      0       0
+    BANK3           256      0       0
+    BANK4           256      0       0
+    BANK5           256      0       0
+    BANK6           256      0       0
+    BANK7           256      0       0
+    BANK8           256      0       0
+    BANK9           256      0       0
+    BANK10          256      0       0
+    BANK11          256      0       0
+    BANK12          256      0       0
+    BANK13          256      0       0
+    BANK14          256      0       0
+    BANK15          128      0       0
+
+Pointer List with Targets:
+
+    gpio_pin_direction_initialize@_pin_config	PTR const struct . size(1) Largest target is 1
+		 -> led_1(COMRAM[1]), led_2(COMRAM[1]), 
+
+    gpio_pin_toggle_logic@_pin_config	PTR const struct . size(1) Largest target is 1
+		 -> led_1(COMRAM[1]), led_2(COMRAM[1]), 
+
+    lat_registers	PTR volatile unsigned char [5] size(2) Largest target is 1
+		 -> LATA(BIGSFR[1]), LATB(BIGSFR[1]), LATC(BIGSFR[1]), LATD(BIGSFR[1]), 
+		 -> LATE(BIGSFR[1]), 
+
+    port_registers	PTR volatile unsigned char [5] size(2) Largest target is 1
+		 -> PORTA(BIGSFR[1]), PORTB(BIGSFR[1]), PORTC(BIGSFR[1]), PORTD(BIGSFR[1]), 
+		 -> PORTE(BIGSFR[1]), 
+
+    tris_registers	PTR volatile unsigned char [5] size(2) Largest target is 1
+		 -> TRISA(BIGSFR[1]), TRISB(BIGSFR[1]), TRISC(BIGSFR[1]), TRISD(BIGSFR[1]), 
+		 -> TRISE(BIGSFR[1]), 
+
+
+Critical Paths under _main in COMRAM
+
+    _main->_Application_Initialize
+    _Application_LedControl->_gpio_pin_toggle_logic
+    _Application_Initialize->_gpio_pin_direction_initialize
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _main in BANK4
+
+    None.
+
+Critical Paths under _main in BANK5
+
+    None.
+
+Critical Paths under _main in BANK6
+
+    None.
+
+Critical Paths under _main in BANK7
+
+    None.
+
+Critical Paths under _main in BANK8
+
+    None.
+
+Critical Paths under _main in BANK9
+
+    None.
+
+Critical Paths under _main in BANK10
+
+    None.
+
+Critical Paths under _main in BANK11
+
+    None.
+
+Critical Paths under _main in BANK12
+
+    None.
+
+Critical Paths under _main in BANK13
+
+    None.
+
+Critical Paths under _main in BANK14
+
+    None.
+
+Critical Paths under _main in BANK15
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 0     0      0     354
+             _Application_Initialize
+             _Application_LedControl
+ ---------------------------------------------------------------------------------
+ (1) _Application_LedControl                               3     3      0     124
+                                              4 COMRAM     3     3      0
+              _gpio_pin_toggle_logic
+ ---------------------------------------------------------------------------------
+ (2) _gpio_pin_toggle_logic                                4     3      1     115
+                                              0 COMRAM     4     3      1
+ ---------------------------------------------------------------------------------
+ (1) _Application_Initialize                               1     1      0     230
+                                              7 COMRAM     1     1      0
+      _gpio_pin_direction_initialize
+ ---------------------------------------------------------------------------------
+ (2) _gpio_pin_direction_initialize                        7     6      1     205
+                                              0 COMRAM     7     6      1
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 2
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _Application_Initialize
+     _gpio_pin_direction_initialize
+   _Application_LedControl
+     _gpio_pin_toggle_logic
+
+Address spaces:
+Name               Size   Autos  Total    Usage
+BIGRAM            3967      0       0      0.0%
+BITBANK14          256      0       0      0.0%
+BANK14             256      0       0      0.0%
+BITBANK13          256      0       0      0.0%
+BANK13             256      0       0      0.0%
+BITBANK12          256      0       0      0.0%
+BANK12             256      0       0      0.0%
+BITBANK11          256      0       0      0.0%
+BANK11             256      0       0      0.0%
+BITBANK10          256      0       0      0.0%
+BANK10             256      0       0      0.0%
+BITBANK9           256      0       0      0.0%
+BANK9              256      0       0      0.0%
+BITBANK8           256      0       0      0.0%
+BANK8              256      0       0      0.0%
+BITBANK7           256      0       0      0.0%
+BANK7              256      0       0      0.0%
+BITBANK6           256      0       0      0.0%
+BANK6              256      0       0      0.0%
+BITBANK5           256      0       0      0.0%
+BANK5              256      0       0      0.0%
+BITBANK4           256      0       0      0.0%
+BANK4              256      0       0      0.0%
+BITBANK3           256      0       0      0.0%
+BANK3              256      0       0      0.0%
+BITBANK2           256      0       0      0.0%
+BANK2              256      0       0      0.0%
+BITBANK1           256      0       0      0.0%
+BANK1              256      0       0      0.0%
+BITBANK15          128      0       0      0.0%
+BANK15             128      0       0      0.0%
+BITBANK0           128      0       0      0.0%
+BANK0              128      0       0      0.0%
+BITCOMRAM          127      0       0      0.0%
+COMRAM             127      8      41     32.3%
+BITBIGSFRh         118      0       0      0.0%
+BITBIGSFRl           4      0       0      0.0%
+STACK                0      0       0      0.0%
+DATA                 0      0      41      0.0%
+
+
+Microchip Technology PIC18 Macro Assembler V3.10 build 20250813170317 
+Symbol Table                                                                                   Fri Jan  1 16:57:03 2027
+
+                                           l52 105A                                             l59 113A  
+                                          l102 1194                                            l104 11C0  
+                                          l165 126C                                            l159 1274  
+                                          l168 1206                                            u400 1178  
+                                          u401 1174                                            u330 1016  
+                                          u410 1194                                            u331 1012  
+                                          u411 1190                                            u340 103E  
+                                          u341 103A                                            u350 105A  
+                                          u351 1056                                            u380 1122  
+                                          u364 107E                                            u381 111C  
+                                          u365 107A                                            u437 11D0  
+                                          u374 10D4                                            u390 1150  
+                                          u375 10D0                                            u391 114C  
+                                          u447 11FA                                            u386 1124  
+                                          wreg 0FE8                                           l1130 1002  
+                                         l1140 10B6                                           l1132 1016  
+                                         l1134 101E                                           l1150 113C  
+                                         l1144 110C                                           l1136 103E  
+                                         l1160 11BE                                           l1152 1150  
+                                         l1138 1060                                           l1146 1138  
+                                         l1154 1158                                           l1164 1252  
+                                         l1156 1178                                           l1180 11F0  
+                                         l1172 11C2                                           l1166 1256  
+                                         l1158 119A                                           l1174 11C6  
+                                         l1168 1260                                           l1176 11DC  
+                                         l1178 11E6                                           l1194 126E  
+                                         _LATA 0F89                                           _LATB 0F8A  
+                                         _LATC 0F8B                                           _LATD 0F8C  
+                                         _LATE 0F8D                                           _main 126E  
+                                         fsr2h 0FDA                                           indf2 0FDF  
+                                         fsr1l 0FE1                                           fsr2l 0FD9  
+                                         prodl 0FF3                                           start FFFC  
+                                 ___param_bank 0000                         ?_gpio_pin_toggle_logic 0021  
+gpio_pin_direction_initialize@LocalErrorStatus 0027                                          ?_main 0021  
+                                        _PORTA 0F80                                          _PORTB 0F81  
+                                        _PORTC 0F82                                          _PORTD 0F83  
+                                        _PORTE 0F84                                          _TRISA 0F92  
+                                        _TRISB 0F93                                          _TRISC 0F94  
+                                        _TRISD 0F95                                          _TRISE 0F96  
+                                        _led_1 0020                                          _led_2 001F  
+                                        tablat 0FF5                                          status 0FD8  
+               ?_gpio_pin_direction_initialize 0021                                __initialization 1208  
+                                 __end_of_main 1280           Application_LedControl@LocalStdReturn 0027  
+                                _lat_registers 000B                                         ??_main 0029  
+                                __activetblptr 0002               gpio_pin_toggle_logic@_pin_config 0021  
+                                       _Return 0029                                         isa$std 0001  
+                                 __pdataCOMRAM 0001                                   __mediumconst 1000  
+                                       tblptrh 0FF7                                         tblptrl 0FF6  
+                                       tblptru 0FF8                                     __accesstop 0080  
+                      __end_of__initialization 1228                                  ___rparam_used 0001  
+                               __pcstackCOMRAM 0021       gpio_pin_direction_initialize@_pin_config 0021  
+                                   __pnvCOMRAM 0029                        ??_gpio_pin_toggle_logic 0022  
+                     ??_Application_LedControl 0025                                 _tris_registers 0015  
+                                      __Hparam 0000                                        __Lparam 0000  
+                                 __psmallconst 1000                                        __pcinit 1208  
+                                      __ramtop 1000                                        __ptext0 126E  
+                                      __ptext1 11C2                                        __ptext2 113C  
+                                      __ptext3 1252                                        __ptext4 1002  
+              ??_gpio_pin_direction_initialize 0022                           end_of_initialization 1228  
+                     ??_Application_Initialize 0028                                  __Lmediumconst 0000  
+                                      postdec1 0FE5                                        postdec2 0FDD  
+                                      postinc0 0FEE                                        postinc2 0FDE  
+                                __pidataCOMRAM 1232                            start_initialization 1208  
+        __end_of_gpio_pin_direction_initialize 113C                  _gpio_pin_direction_initialize 1002  
+                __end_of_gpio_pin_toggle_logic 11C2                         _Application_LedControl 11C2  
+                       _Application_Initialize 1252                                    __smallconst 1000  
+                                    copy_data0 121C                                       __Hrparam 0000  
+                                     __Lrparam 0000          gpio_pin_toggle_logic@LocalErrorStatus 0024  
+         Application_Initialize@LocalStdReturn 0028                                       isa$xinst 0000  
+                      ?_Application_LedControl 0021                 __end_of_Application_LedControl 1208  
+                      ?_Application_Initialize 0021                          _gpio_pin_toggle_logic 113C  
+                               _port_registers 0001                 __end_of_Application_Initialize 126E  
